@@ -1,0 +1,54 @@
+# MiniNovel Agent 全局配置
+# 模型和 API 密钥请通过 Web UI 的设置页面配置
+
+# --- API 配置（默认值，可通过设置页面覆盖）---
+api:
+  model: "claude-sonnet-4-20250514"           # 主写作模型
+  summary_model: "claude-haiku-4-20250514"    # 摘要用模型
+  max_tokens: 4096                            # 每次生成最大 tokens
+  temperature: 0.8                            # 写作温度（创意度）
+  summary_temperature: 0.3                    # 摘要温度（偏精确）
+  timeout_seconds: 120                        # 请求超时时间
+  max_retries: 3                              # 最大重试次数
+  retry_delay_seconds: 2                      # 重试间隔
+  input_price_per_mtok: 3.0                   # 输入价格 $/百万tokens
+  output_price_per_mtok: 15.0                 # 输出价格 $/百万tokens
+
+# --- 小说默认参数 ---
+novel:
+  default_chapter_words: 2000
+  min_chapter_words: 1000
+  max_chapter_words: 5000
+  min_chapters: 3
+  max_chapters: 100
+  default_language: "zh-CN"
+
+# --- 上下文管理 ---
+context:
+  max_inject_tokens: 8000
+  working_memory_chapters: 1
+  summary_memory_chapters: 3
+  enable_clue_tracking: true
+  enable_character_tracking: true
+
+# --- 质量控制 ---
+quality:
+  min_score: 7
+  max_rewrites: 3
+  check_dimensions:
+    - "plot_logic"
+    - "style_consistency"
+    - "character_consistency"
+    - "coherence"
+
+# --- 输出配置 ---
+output:
+  default_format: "markdown"
+  save_intermediate: true
+  encoding: "utf-8"
+
+# --- 预算控制 ---
+budget:
+  max_cost_usd: 5.0
+  warn_cost_usd: 3.0
+  enable_cost_estimate: true
